@@ -1,0 +1,28 @@
+# gcloud builds submit uploads this tree. The ingest database stays local; the
+# compact hosted database is the only database the image needs.
+.git
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+data/repindex.db
+data/usage.db
+data/*.db-wal
+data/*.db-shm
+# Reports stay local except the one artifact the Telegram job container copies
+# (reports/usage_metrics.json). `reports/*` ignores each child, which keeps the
+# negation below legal: an ignored directory cannot be re-entered.
+reports/*
+!reports/usage_metrics.json
+public
+.deploy
+tmp
+# Never upload local environment or credential files to the Cloud Build bucket.
+.env
+.env.*
+*.pem
+*.key
+.firebase
+dist
+.tmp-*

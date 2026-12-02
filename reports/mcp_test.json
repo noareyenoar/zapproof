@@ -1,0 +1,23 @@
+{
+  "generated": "2026-12-02T08:06:44+00:00",
+  "commit": "d9812e773451f9e1b094ea785f768c925d2b3637",
+  "db_sha256": "89438b08e07aee3b47c5d6f347110aaf01523a004158480ba785816d6f031d69",
+  "tool_registered": true,
+  "tools": [
+    "check_counterparty"
+  ],
+  "cases": {
+    "invalid_identifier": {
+      "pass": true,
+      "detail": "returned invalid_identifier"
+    },
+    "unknown_address": {
+      "pass": true,
+      "detail": "found=False score=None"
+    },
+    "insufficient_evidence": {
+      "pass": true,
+      "detail": "status=insufficient_evidence score=None"
+    }
+  }
+}

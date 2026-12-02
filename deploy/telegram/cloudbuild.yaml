@@ -1,0 +1,28 @@
+# Build the Telegram brief image. Invoked by deploy.sh:
+#   gcloud builds submit --config deploy/telegram/cloudbuild.yaml \
+#     --substitutions=_REGION=us-central1,_REPO=zapproof,_IMAGE=telegram-brief,_TAG=<sha> .
+substitutions:
+  _REGION: us-central1
+  _REPO: zapproof
+  _IMAGE: telegram-brief
+  _TAG: latest
+
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --file
+      - deploy/telegram/Dockerfile
+      - --tag
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_IMAGE}:${_TAG}
+      - .
+
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_IMAGE}:${_TAG}
+
+options:
+  # Same machine type as deploy/cloudrun/cloudbuild.yaml, which this project's
+  # gcloud accepts; E2_HIGHCPU_4 was rejected as an unused enum value.
+  machineType: E2_HIGHCPU_8
+
+timeout: 900s

@@ -1,0 +1,12 @@
+[
+  {
+    "name": "keep-recent-10",
+    "action": {"type": "Keep"},
+    "mostRecentVersions": {"keepCount": 10}
+  },
+  {
+    "name": "delete-untagged-90d",
+    "action": {"type": "Delete"},
+    "condition": {"tagState": "UNTAGGED", "olderThan": "90d"}
+  }
+]

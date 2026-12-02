@@ -1,0 +1,17 @@
+{
+  "generated": "2026-12-02T08:06:21+00:00",
+  "commit": "d9812e773451f9e1b094ea785f768c925d2b3637",
+  "db_sha256": "89438b08e07aee3b47c5d6f347110aaf01523a004158480ba785816d6f031d69",
+  "target_rps": 20.0,
+  "duration_seconds": 121.32,
+  "generating_seconds": 119.95,
+  "concurrency": 8,
+  "requests": 2400,
+  "achieved_rps": 20.01,
+  "p95_ms": 12.69,
+  "median_ms": 6.28,
+  "error_rate": 0.0,
+  "throttled": 0,
+  "machine": "Windows 10 / Intel64 Family 6 Model 191 Stepping 2, GenuineIntel / 3.11.9",
+  "note": "The client is paced to the target rate, so a 429 is a service failure and counts as an error. An earlier version drove far above the limit and silently excluded the throttled responses from both sides of the ratio."
+}
